@@ -1,0 +1,14 @@
+:root {
+  --color-primary: #d9480f;
+  --color-primary-dark: #b83c0a;
+  --color-hero: #0f4c5c;
+  --color-hero-soft: #e6eef0;
+  --color-text: #222;
+  --color-muted: #666;
+  --color-border: #ddd;
+  --color-bg: #fff;
+  --topbar-height: 64px;
+  --content-max: 1200px;
+  --radius: 4px;
+  --font: Roboto, Arial, sans-serif;
+}

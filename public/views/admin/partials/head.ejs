@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title><%= pageTitle %> | <%= storeName %></title>
+
+  <link rel="stylesheet" href="/assets/css/admin/base/admin.css">
+  <link rel="stylesheet" href="/assets/css/admin/base/sidebar.css">
+  <link rel="stylesheet" href="/assets/css/admin/base/topbar.css">
+
+  <% if (typeof pageCss !== 'undefined' && pageCss) { %>
+    <link rel="stylesheet" href="/assets/css/admin/pages/<%= pageCss %>.css">
+  <% } %>
+</head>
+<body class="admin-body">

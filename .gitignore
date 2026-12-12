@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.sqlite
+*.sqlite3
+*.db
+korven.sqlite-shm
+korven.sqlite-wal
+.DS_Store

@@ -1,0 +1,425 @@
+:root {
+  --bg-page: #f6f8fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f3f5;
+
+  --text-main: #1f2937;
+  --text-primary: #1f2937;
+  --text-muted: #6b7280;
+  --text-secondary: #6b7280;
+
+  --accent: #0055ff;
+  --accent-hover: #0042c7;
+
+  --brand-teal: #0055ff;
+  --brand-teal-dark: #172d55;
+  --brand-orange: #0055ff;
+  --brand-orange-hover: #0042c7;
+
+  --border: #e5e7eb;
+  --border-color: #e5e7eb;
+
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body.admin-body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.page-header__title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.page-header__title h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+/* Pantalla completa: la barra lateral queda fija y solo scrollea el contenido. */
+.admin-shell {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.admin-content {
+  padding: 1.75rem 2rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.admin-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.admin-alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--bg-surface);
+}
+
+.admin-alert--info {
+  border-color: #bfdbfe;
+  background-color: #eff6ff;
+  color: #1e3a8a;
+}
+
+.admin-alert--success {
+  border-color: #bbf7d0;
+  background-color: #f0fdf4;
+  color: #166534;
+}
+
+.admin-alert--error {
+  border-color: #fecaca;
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-btn:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.admin-btn--outline {
+  background-color: #ffffff;
+  color: var(--accent);
+}
+
+.admin-btn--outline:hover {
+  background-color: #eff4ff;
+  border-color: var(--accent);
+}
+
+.btn-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   SISTEMA VISUAL ADMIN — UNIFICACIÓN
+========================================= */
+
+:root {
+  --bg-page: #f5f6f8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8f9fb;
+  --text-main: #202329;
+  --text-muted: #737985;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --border: #e5e7eb;
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+}
+
+body.admin-body {
+  min-width: 320px;
+  background: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.admin-main,
+.admin-content,
+.admin-content > * {
+  min-width: 0;
+}
+
+.admin-content {
+  width: 100%;
+  padding: clamp(1rem, 2.4vw, 2rem);
+}
+
+.admin-content > section,
+.admin-content > div,
+.admin-content > form,
+.admin-content > .page-header {
+  width: 100%;
+  max-width: none;
+}
+
+.admin-content > .categories-page,
+.admin-content > .settings-page {
+  width: 100%;
+  max-width: none;
+}
+
+body.admin-body .page-header {
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+}
+
+body.admin-body .page-header__title {
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+body.admin-body .page-header__title h1,
+body.admin-body .page-header h1 {
+  margin: 0;
+  color: #202329;
+  font-size: clamp(1.35rem, 2vw, 1.6rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+
+body.admin-body .page-header p {
+  margin: 0.35rem 0 0;
+  color: #737985;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+body.admin-body .page-header__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+body.admin-body .count-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+body.admin-body .admin-btn,
+body.admin-body .categories-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 38px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid #2563eb;
+  border-radius: 7px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body.admin-body .admin-btn:hover,
+body.admin-body .categories-page .btn--primary:hover {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+  color: #fff;
+}
+
+body.admin-body .admin-btn--outline,
+body.admin-body .categories-page .btn--secondary {
+  border-color: #dfe3e8;
+  background: #fff;
+  color: #343942;
+}
+
+body.admin-body .admin-btn--outline:hover,
+body.admin-body .categories-page .btn--secondary:hover {
+  border-color: #cbd1d9;
+  background: #f8f9fb;
+  color: #202329;
+}
+
+body.admin-body .admin-card,
+body.admin-body .table-card,
+body.admin-body .settings-card,
+body.admin-body .import-card,
+body.admin-body .product-form-card,
+body.admin-body .categories-page .form-card {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.025);
+}
+
+body.admin-body .table-card,
+body.admin-body .categories-page .form-card {
+  overflow: hidden;
+}
+
+body.admin-body .data-table th,
+body.admin-body .import-table th {
+  background: #f8f9fb;
+  color: #737985;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+  text-transform: none;
+}
+
+body.admin-body .data-table td,
+body.admin-body .import-table td {
+  color: #424956;
+}
+
+body.admin-body .data-table tbody tr:hover {
+  background: #fafbfc;
+}
+
+body.admin-body .search-field input,
+body.admin-body .filter-chip select,
+body.admin-body .settings-field input:not([type="color"]),
+body.admin-body .settings-field select,
+body.admin-body .settings-field textarea,
+body.admin-body .import-field input,
+body.admin-body .import-field select,
+body.admin-body .product-form input,
+body.admin-body .product-form select,
+body.admin-body .product-form textarea,
+body.admin-body .category-form input,
+body.admin-body .category-form textarea {
+  min-height: 40px;
+  border: 1px solid #dfe3e8;
+  border-radius: 7px;
+  background: #fff;
+  color: #202329;
+  font: inherit;
+  font-size: 0.86rem;
+}
+
+body.admin-body input:focus,
+body.admin-body select:focus,
+body.admin-body textarea:focus {
+  border-color: #8aa9ef;
+  outline: 3px solid rgba(37, 99, 235, 0.1);
+}
+
+body.admin-body input::placeholder,
+body.admin-body textarea::placeholder {
+  color: #9aa1ac;
+}
+
+body.admin-body .empty {
+  color: #737985;
+}
+
+body.admin-body a:focus-visible,
+body.admin-body button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.28);
+  outline-offset: 2px;
+}
+
+@media (max-width: 820px) {
+  .admin-content {
+    padding: 1.25rem 1rem;
+  }
+
+  body.admin-body .page-header {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  body.admin-body .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.admin-body .page-header__actions {
+    width: 100%;
+  }
+
+  body.admin-body .page-header__actions > * {
+    flex: 1 1 auto;
+  }
+
+  body.admin-body .admin-btn,
+  body.admin-body .categories-page .btn {
+    min-height: 42px;
+  }
+}

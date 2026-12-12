@@ -1,0 +1,281 @@
+
+<%- include('../partials/head', {
+  pageTitle: 'Importar Excel',
+  pageCss: 'excel-import',
+  pageJs: 'excel-import'
+}) %>
+
+<div class="admin-shell">
+  <%- include('../partials/sidebar') %>
+
+  <div class="admin-main">
+    <%- include('../partials/topbar') %>
+
+    <main class="admin-content">
+      <%- include('../partials/flash') %>
+
+      <div class="page-header">
+        <div class="page-header__title">
+          <h1>Importar productos</h1>
+        </div>
+      </div>
+
+      <% if (error) { %>
+        <div class="import-alert import-alert--error">
+          <%= error %>
+        </div>
+      <% } %>
+
+      <section class="import-card">
+        <div class="import-section-header">
+          <div>
+            <h2>Archivo de productos</h2>
+            <p>Importá productos desde una planilla XLS o XLSX.</p>
+          </div>
+        </div>
+
+        <form
+          action="/admin/excel-import/preview"
+          method="POST"
+          enctype="multipart/form-data"
+          class="import-form"
+        >
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <div class="import-field">
+            <label for="mode">Modalidad de importación</label>
+
+            <select id="mode" name="mode" required>
+              <option value="new_only">Solo nuevos</option>
+              <option value="update_only">Actualizar existentes</option>
+              <option value="mixed">Mixto</option>
+            </select>
+
+            <small>
+              Elegí cómo se deben tratar los productos que ya existen.
+            </small>
+          </div>
+
+          <div class="import-field">
+            <label for="file">Archivo Excel</label>
+
+            <input
+              type="file"
+              id="file"
+              name="file"
+              accept=".xls,.xlsx"
+              required
+            >
+
+            <small>
+              Formatos admitidos: XLS y XLSX. Tamaño máximo: 5 MB.
+            </small>
+          </div>
+
+          <div class="import-actions">
+            <button type="submit" class="admin-btn">
+              Analizar archivo
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="import-card import-guide">
+        <h2>Formato de la planilla</h2>
+
+        <p>
+          La primera fila debe contener los nombres de las columnas.
+          Se aceptan estas columnas:
+        </p>
+
+        <div class="import-columns">
+          <span>Nombre</span>
+          <span>SKU</span>
+          <span>Categoría</span>
+          <span>Precio</span>
+          <span>Descripción</span>
+        </div>
+
+        <p class="import-note">
+          SKU es opcional para las modalidades Solo nuevos y Mixto.
+          Las categorías deben existir y estar activas.
+          No se importan imágenes ni se crean categorías.
+        </p>
+      </section>
+
+      <% if (preview) { %>
+        <section class="import-card import-preview">
+          <div class="import-section-header">
+            <div>
+              <h2>Vista previa</h2>
+              <p><%= filename %></p>
+            </div>
+
+            <% if (preview.canExecute) { %>
+              <span class="import-status import-status--ready">
+                Listo para importar
+              </span>
+            <% } else { %>
+              <span class="import-status import-status--error">
+                Hay errores
+              </span>
+            <% } %>
+          </div>
+
+          <div class="import-summary">
+            <div>
+              <strong><%= preview.summary.newProducts %></strong>
+              <span>Productos nuevos</span>
+            </div>
+
+            <div>
+              <strong><%= preview.summary.updates %></strong>
+              <span>Actualizaciones</span>
+            </div>
+
+            <div>
+              <strong><%= preview.summary.omitted %></strong>
+              <span>Omitidos</span>
+            </div>
+
+            <div>
+              <strong><%= preview.summary.errors %></strong>
+              <span>Errores</span>
+            </div>
+          </div>
+
+          <% if (preview.errors.length) { %>
+            <div class="import-result-group">
+              <h3>Errores de validación</h3>
+
+              <ul class="import-error-list">
+                <% preview.errors.forEach(item => { %>
+                  <li>
+                    <strong>Fila <%= item.row %>:</strong>
+                    <%= item.message %>
+                  </li>
+                <% }) %>
+              </ul>
+
+              <p class="import-note">
+                Corregí el archivo y volvé a analizarlo.
+                No se ejecutará ninguna operación mientras existan errores.
+              </p>
+            </div>
+          <% } %>
+
+          <% if (preview.newProducts.length) { %>
+            <div class="import-result-group">
+              <h3>Productos nuevos</h3>
+
+              <div class="import-table-scroll">
+                <table class="import-table">
+                  <thead>
+                    <tr>
+                      <th>Fila</th>
+                      <th>Producto</th>
+                      <th>Categoría</th>
+                      <th>Precio</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <% preview.newProducts.forEach(item => { %>
+                      <tr>
+                        <td><%= item.row %></td>
+                        <td><%= item.after.name %></td>
+                        <td><%= item.after.categoryName %></td>
+                        <td><%= item.after.price %></td>
+                      </tr>
+                    <% }) %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (preview.updates.length) { %>
+            <div class="import-result-group">
+              <h3>Productos que se actualizarán</h3>
+
+              <div class="import-table-scroll">
+                <table class="import-table">
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th>Precio actual</th>
+                      <th>Precio nuevo</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <% preview.updates.forEach(item => { %>
+                      <tr>
+                        <td><%= item.after.name %></td>
+                        <td><%= item.before.price %></td>
+                        <td><%= item.after.price %></td>
+                      </tr>
+                    <% }) %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (preview.omitted.length) { %>
+            <div class="import-result-group">
+              <h3>Filas omitidas</h3>
+
+              <div class="import-table-scroll">
+                <table class="import-table">
+                  <thead>
+                    <tr>
+                      <th>Fila</th>
+                      <th>Producto</th>
+                      <th>SKU</th>
+                      <th>Motivo</th>
+                    </tr>
+                  </thead>
+
+                  <tbody>
+                    <% preview.omitted.forEach(item => { %>
+                      <tr>
+                        <td><%= item.row %></td>
+                        <td><%= item.name || 'Sin nombre' %></td>
+                        <td><%= item.sku || '—' %></td>
+                        <td><%= item.reason %></td>
+                      </tr>
+                    <% }) %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          <% } %>
+
+          <% if (preview.canExecute && token) { %>
+            <form
+              action="/admin/excel-import/execute"
+              method="POST"
+              class="import-confirm"
+              data-confirm-import
+            >
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="token" value="<%= token %>">
+
+              <p>
+                Revisá los resultados antes de confirmar.
+                Esta operación aplicará los cambios al catálogo.
+              </p>
+
+              <button type="submit" class="admin-btn">
+                Confirmar importación
+              </button>
+            </form>
+          <% } %>
+        </section>
+      <% } %>
+    </main>
+  </div>
+</div>
+
+<%- include('../partials/scripts') %>

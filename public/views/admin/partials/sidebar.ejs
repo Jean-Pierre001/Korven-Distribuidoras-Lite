@@ -1,0 +1,49 @@
+<%
+  const currentSection = typeof activeSection !== 'undefined' ? activeSection : ''
+  const brandName = typeof storeName !== 'undefined' && storeName ? storeName : 'Mi comercio'
+  const brandSubtitle = 'Administración del catálogo'
+  const brandLogo = typeof storeSettings !== 'undefined' && storeSettings ? storeSettings.logo_path : null
+  const userInitial = (typeof adminUser !== 'undefined' && adminUser ? adminUser : 'A').charAt(0).toUpperCase()
+
+  const links = [
+    { key: 'products', href: '/admin/products', label: 'Productos', icon: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>' },
+    { key: 'categories', href: '/admin/categories', label: 'Categorías', icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>' },
+    { key: 'excel-import', href: '/admin/excel-import', label: 'Importar Excel', icon: '<path d="M14 3H7a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h6"/>' },
+    { key: 'settings', href: '/admin/settings', label: 'Configuración', icon: '<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>' }
+  ]
+%>
+<aside class="admin-sidebar" id="adminSidebar" aria-label="Navegación principal">
+  <div class="admin-brand">
+    <% if (brandLogo) { %>
+      <img class="admin-brand__image" src="/assets<%= brandLogo %>" alt="Logo de <%= brandName %>">
+    <% } else { %>
+      <span class="admin-brand__logo" aria-hidden="true">K</span>
+    <% } %>
+    <div class="admin-brand__text">
+      <span class="admin-brand__title"><%= brandName %></span>
+      <span class="admin-brand__subtitle"><%= brandSubtitle %></span>
+    </div>
+    <button type="button" class="admin-sidebar__close" id="closeSidebarBtn" aria-label="Cerrar menú">×</button>
+  </div>
+
+  <nav class="admin-nav" aria-label="Administración">
+    <% links.forEach(link => { %>
+      <a href="<%= link.href %>" class="admin-nav__link <%= currentSection === link.key ? 'is-active' : '' %>">
+        <svg class="admin-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><%- link.icon %></svg>
+        <%= link.label %>
+      </a>
+    <% }) %>
+  </nav>
+
+  <div class="admin-sidebar__footer">
+    <form action="/admin/logout" method="POST">
+      <% if (typeof csrfToken !== 'undefined' && csrfToken) { %>
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <% } %>
+      <button type="submit" class="admin-sidebar__user">
+        <span class="admin-avatar"><%= userInitial %></span>
+        <span class="admin-sidebar__user-text"><strong>Administrador</strong><small>Cerrar sesión</small></span>
+      </button>
+    </form>
+  </div>
+</aside>

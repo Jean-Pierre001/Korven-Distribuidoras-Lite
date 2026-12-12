@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="<%= settings.description || ('Catálogo de ' + settings.businessName) %>">
+  <meta name="theme-color" content="<%= settings.primaryColor %>">
+  <title><%= title %> | <%= settings.businessName %></title>
+  <link rel="stylesheet" href="/assets/css/client/base/variables.css">
+  <link rel="stylesheet" href="/assets/css/client/base/layout.css">
+  <link rel="stylesheet" href="/assets/css/client/pages/home.css">
+  <style>
+    :root {
+      --store-primary: <%= settings.primaryColor %>;
+      --store-secondary: <%= settings.secondaryColor %>;
+      --store-accent: <%= settings.accentColor %>;
+    }
+  </style>
+</head>
+<body class="catalog-body" data-whatsapp="<%= settings.whatsapp %>" data-business-name="<%= settings.businessName %>">
+  <header class="catalog-header">
+    <a class="catalog-brand" href="/" aria-label="Inicio de <%= settings.businessName %>">
+      <% if (settings.logoPath) { %>
+        <img src="/assets<%= settings.logoPath %>" alt="" class="catalog-brand__logo">
+      <% } else { %>
+        <span class="catalog-brand__mark" aria-hidden="true"><%= settings.businessName.charAt(0).toUpperCase() %></span>
+      <% } %>
+      <span class="catalog-brand__name"><%= settings.businessName %></span>
+    </a>
+    <div class="catalog-header__actions">
+      <% if (settings.whatsapp) { %>
+        <a class="catalog-header__contact" href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">↗</span> Contacto
+        </a>
+      <% } %>
+      <button type="button" class="catalog-cart-trigger" data-cart-open aria-controls="catalog-cart" aria-expanded="false">
+        <span class="catalog-cart-trigger__icon" aria-hidden="true">▤</span>
+        <span class="catalog-cart-trigger__label">Mi consulta</span>
+        <span class="catalog-cart-count" data-cart-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="catalog-main">
+    <%- include('../pages/' + page) %>
+  </main>
+
+  <footer class="catalog-footer">
+    <div class="catalog-footer__brand">
+      <strong><%= settings.businessName %></strong>
+      <span>Catálogo digital</span>
+    </div>
+    <span class="catalog-footer__note">Consultas directas y atención personalizada.</span>
+    <% if (settings.whatsapp) { %>
+      <a href="https://wa.me/<%= settings.whatsapp %>" target="_blank" rel="noopener noreferrer">Contactar por WhatsApp <span aria-hidden="true">↗</span></a>
+    <% } %>
+  </footer>
+
+  <div class="catalog-cart-backdrop" data-cart-backdrop hidden></div>
+  <aside class="catalog-cart" id="catalog-cart" role="dialog" aria-modal="true" aria-label="Productos seleccionados" aria-hidden="true" inert>
+    <div class="catalog-cart__header">
+      <div>
+        <p class="catalog-eyebrow">Tu selección</p>
+        <h2>Consulta de productos</h2>
+        <p class="catalog-cart__intro">Revisá los productos antes de enviarnos tu consulta.</p>
+      </div>
+      <button type="button" class="catalog-cart__close" data-cart-close aria-label="Cerrar">×</button>
+    </div>
+    <div class="catalog-cart__items" data-cart-items>
+      <p class="catalog-cart__empty">Todavía no agregaste productos.</p>
+    </div>
+    <div class="catalog-cart__footer">
+      <p class="catalog-cart__total" data-cart-total>Total de referencia: $ 0</p>
+      <button type="button" class="catalog-whatsapp-button" data-send-whatsapp disabled>Consultar por WhatsApp <span aria-hidden="true">↗</span></button>
+      <button type="button" class="catalog-cart__clear" data-cart-clear>Vaciar selección</button>
+      <p class="catalog-cart__note">La selección no genera una compra ni reserva productos. Los precios son orientativos y se confirman al consultar.</p>
+    </div>
+  </aside>
+
+  <script src="/assets/js/client/pages/home.js" defer></script>
+</body>
+</html>

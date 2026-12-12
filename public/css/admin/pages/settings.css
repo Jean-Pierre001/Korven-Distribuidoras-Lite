@@ -1,0 +1,370 @@
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: #202329;
+}
+
+.settings-page .page-header {
+  margin-bottom: 0;
+}
+
+.settings-page .page-header__title {
+  align-items: flex-start;
+}
+
+.settings-page .page-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.settings-page .page-header p {
+  margin: 0.4rem 0 0;
+  color: #737985;
+  font-size: 0.9rem;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.settings-card {
+  padding: 1.4rem;
+  background: #ffffff;
+  border: 1px solid #e7e9ed;
+  border-radius: 10px;
+}
+
+.settings-card__header {
+  margin-bottom: 1.25rem;
+}
+
+.settings-card__header h2 {
+  margin: 0;
+  color: #202329;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.settings-card__header p {
+  margin: 0.35rem 0 0;
+  color: #7a808b;
+  font-size: 0.85rem;
+}
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem 1.25rem;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.settings-field--full {
+  grid-column: 1 / -1;
+}
+
+.settings-field label {
+  color: #343942;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.settings-field input:not([type="color"]),
+.settings-field select,
+.settings-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #dfe2e7;
+  border-radius: 7px;
+  outline: none;
+  background: #ffffff;
+  color: #202329;
+  font: inherit;
+  font-size: 0.88rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.settings-field textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.settings-field input:focus,
+.settings-field select:focus,
+.settings-field textarea:focus {
+  border-color: #8b9bb8;
+  box-shadow: 0 0 0 3px rgba(52, 57, 66, 0.07);
+}
+
+.settings-field small {
+  color: #858b96;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.settings-image-notice {
+  margin-bottom: 1rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+  background: #f8f9fa;
+  color: #606774;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.settings-current-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.settings-current-images > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.8rem;
+  border: 1px solid #eceef1;
+  border-radius: 7px;
+  min-width: 0;
+}
+
+.settings-current-images span {
+  color: #858b96;
+  font-size: 0.75rem;
+}
+
+.settings-current-images strong {
+  overflow-wrap: anywhere;
+  color: #343942;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.color-control {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 43px;
+}
+
+.color-control input[type="color"] {
+  width: 42px;
+  height: 38px;
+  padding: 3px;
+  border: 1px solid #dfe2e7;
+  border-radius: 7px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.color-control span {
+  color: #626975;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.settings-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 1.4rem;
+  border-top: 1px solid #eceef1;
+}
+
+.settings-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 76px;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid #eceef1;
+  cursor: pointer;
+}
+
+.settings-option:nth-child(odd) {
+  padding-left: 0;
+}
+
+.settings-option:nth-child(even) {
+  padding-right: 0;
+}
+
+.settings-option span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.settings-option strong {
+  color: #343942;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.settings-option small {
+  color: #858b96;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.settings-option input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: #343942;
+  cursor: pointer;
+}
+
+.input-suffix {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.input-suffix input {
+  flex: 1;
+}
+
+.input-suffix span {
+  color: #737985;
+  font-size: 0.85rem;
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding: 0.25rem 0 1rem;
+}
+
+.settings-error {
+  padding: 0.85rem 1rem;
+  border: 1px solid #f0caca;
+  border-radius: 7px;
+  background: #fff7f7;
+  color: #a33b3b;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 760px) {
+  .settings-grid,
+  .settings-options,
+  .settings-current-images {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-field--full {
+    grid-column: auto;
+  }
+
+  .settings-option:nth-child(n) {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .settings-actions {
+    flex-direction: column-reverse;
+  }
+
+  .settings-actions .admin-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .settings-card {
+    padding: 1rem;
+  }
+
+  .settings-page .page-header h1 {
+    font-size: 1.35rem;
+  }
+}
+
+
+.settings-media-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.settings-media-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .55rem;
+}
+
+.settings-media-field > label:first-child {
+  color: #343942;
+  font-size: .84rem;
+  font-weight: 600;
+}
+
+.settings-media-field input[type="file"] {
+  width: 100%;
+  min-width: 0;
+  padding: .6rem;
+  border: 1px solid #dfe2e7;
+  border-radius: 7px;
+  background: #fff;
+  color: #505866;
+  font: inherit;
+  font-size: .8rem;
+}
+
+.settings-media-field small {
+  color: #858b96;
+  font-size: .76rem;
+}
+
+.settings-image-preview {
+  display: block;
+  max-width: 100%;
+  border: 1px solid #e7e9ed;
+  border-radius: 8px;
+  background: #f7f8fa;
+  object-fit: contain;
+}
+
+.settings-image-preview--logo {
+  width: 120px;
+  height: 100px;
+}
+
+.settings-image-preview--banner {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+}
+
+.settings-remove-image {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: #737985;
+  font-size: .78rem;
+}
+
+.settings-remove-image input {
+  accent-color: #343942;
+}
+
+@media (max-width: 760px) {
+  .settings-media-grid { grid-template-columns: 1fr; }
+}

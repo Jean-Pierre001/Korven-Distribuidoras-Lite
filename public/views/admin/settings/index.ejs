@@ -1,0 +1,118 @@
+<%- include('../partials/head', {
+  pageTitle: 'Configuración del comercio',
+  pageCss: 'settings'
+}) %>
+
+<div class="admin-shell">
+  <%- include('../partials/sidebar') %>
+  <div class="admin-main">
+    <%- include('../partials/topbar') %>
+    <main class="admin-content">
+      <%- include('../partials/flash') %>
+
+      <section class="settings-page">
+        <div class="page-header">
+          <div class="page-header__title">
+            <div>
+              <h1>Configuración del comercio</h1>
+              <p>Personalizá la identidad y los datos de contacto del catálogo.</p>
+            </div>
+          </div>
+        </div>
+
+        <% if (error) { %>
+          <div class="settings-error" role="alert"><%= error %></div>
+        <% } %>
+
+        <form action="/admin/settings" method="POST" enctype="multipart/form-data" class="settings-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <section class="settings-card">
+            <div class="settings-card__header">
+              <h2>Información comercial</h2>
+              <p>Estos datos aparecerán en la presentación pública.</p>
+            </div>
+
+            <div class="settings-grid">
+              <div class="settings-field settings-field--full">
+                <label for="businessName">Nombre del comercio *</label>
+                <input id="businessName" name="businessName" type="text" maxlength="150" value="<%= settings.businessName %>" required>
+              </div>
+
+              <div class="settings-field settings-field--full">
+                <label for="whatsapp">Número de WhatsApp *</label>
+                <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" value="<%= settings.whatsapp %>" placeholder="5492991234567" required>
+                <small>Ingresá el número con código de país y característica, sin espacios ni símbolos.</small>
+              </div>
+
+              <div class="settings-field settings-field--full">
+                <label for="description">Presentación del comercio</label>
+                <textarea id="description" name="description" rows="4" maxlength="1000" placeholder="Contales a tus clientes qué ofrece tu comercio."><%= settings.description %></textarea>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-card">
+            <div class="settings-card__header">
+              <h2>Identidad visual</h2>
+              <p>Logo y banner para darle presencia al catálogo.</p>
+            </div>
+
+            <div class="settings-media-grid">
+              <div class="settings-media-field">
+                <label for="logo">Logo del comercio</label>
+                <% if (settings.logoPath) { %>
+                  <img class="settings-image-preview settings-image-preview--logo" src="<%= settings.logoPath %>" alt="Logo actual del comercio">
+                  <label class="settings-remove-image"><input type="checkbox" name="removeLogo" value="1"> Quitar logo actual</label>
+                <% } %>
+                <input id="logo" name="logo" type="file" accept="image/jpeg,image/png,image/webp">
+                <small>JPG, PNG o WebP. Máximo 5 MB.</small>
+              </div>
+
+              <div class="settings-media-field">
+                <label for="banner">Banner o imagen de presentación</label>
+                <% if (settings.bannerPath) { %>
+                  <img class="settings-image-preview settings-image-preview--banner" src="<%= settings.bannerPath %>" alt="Banner actual del comercio">
+                  <label class="settings-remove-image"><input type="checkbox" name="removeBanner" value="1"> Quitar banner actual</label>
+                <% } %>
+                <input id="banner" name="banner" type="file" accept="image/jpeg,image/png,image/webp">
+                <small>JPG, PNG o WebP. Máximo 5 MB.</small>
+              </div>
+            </div>
+
+            <div class="settings-grid settings-colors">
+              <div class="settings-field">
+                <label for="primaryColor">Color principal</label>
+                <div class="color-control">
+                  <input id="primaryColor" name="primaryColor" type="color" value="<%= settings.primaryColor %>" required>
+                  <span data-color-value><%= settings.primaryColor %></span>
+                </div>
+              </div>
+              <div class="settings-field">
+                <label for="secondaryColor">Color secundario</label>
+                <div class="color-control">
+                  <input id="secondaryColor" name="secondaryColor" type="color" value="<%= settings.secondaryColor %>" required>
+                  <span data-color-value><%= settings.secondaryColor %></span>
+                </div>
+              </div>
+              <div class="settings-field">
+                <label for="accentColor">Color de acento</label>
+                <div class="color-control">
+                  <input id="accentColor" name="accentColor" type="color" value="<%= settings.accentColor %>" required>
+                  <span data-color-value><%= settings.accentColor %></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="settings-actions">
+            <a href="/admin/products" class="admin-btn admin-btn--outline">Cancelar</a>
+            <button type="submit" class="admin-btn">Guardar configuración</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</div>
+
+<%- include('../partials/scripts', { pageJs: 'settings' }) %>

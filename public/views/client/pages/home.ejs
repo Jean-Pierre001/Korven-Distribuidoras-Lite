@@ -1,0 +1,125 @@
+<section class="catalog-hero">
+  <% if (settings.bannerPath) { %>
+    <img class="catalog-hero__image" src="/assets<%= settings.bannerPath %>" alt="">
+  <% } %>
+  <div class="catalog-hero__content">
+    <span class="catalog-hero__tag"><span></span> Catálogo oficial</span>
+    <p class="catalog-eyebrow">Calidad y atención cercana</p>
+    <h1><%= settings.businessName %></h1>
+    <p class="catalog-hero__description"><%= settings.description || 'Explorá nuestro catálogo, elegí tus productos y envianos tu consulta.' %></p>
+    <a class="catalog-hero__action" href="#catalog-products">Explorar productos <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="catalog-hero__decoration" aria-hidden="true">
+    <span class="catalog-hero__orb catalog-hero__orb--one"></span>
+    <span class="catalog-hero__orb catalog-hero__orb--two"></span>
+    <span class="catalog-hero__decoration-mark">+</span>
+  </div>
+</section>
+
+<section class="catalog-benefits" aria-label="Cómo comprar">
+  <article class="catalog-benefit">
+    <span class="catalog-benefit__icon" aria-hidden="true">01</span>
+    <div><strong>Elegí tus productos</strong><span>Explorá el catálogo por categoría.</span></div>
+  </article>
+  <article class="catalog-benefit">
+    <span class="catalog-benefit__icon" aria-hidden="true">02</span>
+    <div><strong>Armá tu consulta</strong><span>Seleccioná todo lo que te interesa.</span></div>
+  </article>
+  <article class="catalog-benefit">
+    <span class="catalog-benefit__icon" aria-hidden="true">03</span>
+    <div><strong>Hablá con nosotros</strong><span>Enviá tu selección por WhatsApp.</span></div>
+  </article>
+</section>
+
+<section class="catalog-section" id="catalog-products" aria-labelledby="catalog-title">
+  <div class="catalog-section__heading">
+    <div>
+      <p class="catalog-eyebrow">Encontrá lo que buscás</p>
+      <h2 id="catalog-title"><%= settings.catalogTitle || 'Nuestro catálogo' %></h2>
+      <p class="catalog-section__subtitle">Productos disponibles para consultar.</p>
+    </div>
+    <span class="catalog-product-count" data-product-count><%= products.length %> productos</span>
+  </div>
+
+  <div class="catalog-toolbar">
+    <label class="catalog-search">
+      <span class="catalog-search__icon" aria-hidden="true">⌕</span>
+      <input type="search" placeholder="Buscar productos..." autocomplete="off" data-catalog-search aria-label="Buscar productos">
+      <kbd>Buscar</kbd>
+    </label>
+    <label class="catalog-sort">
+      <span>Ordenar por</span>
+      <select data-catalog-sort aria-label="Ordenar productos">
+        <option value="default">Recomendados</option>
+        <option value="name">Nombre A-Z</option>
+        <option value="price-asc">Menor precio</option>
+        <option value="price-desc">Mayor precio</option>
+      </select>
+    </label>
+  </div>
+
+  <nav class="catalog-categories" aria-label="Filtrar por categoría">
+    <a href="/" class="<%= selectedCategory ? '' : 'is-active' %>">
+      Todos <span><%= totalProducts %></span>
+    </a>
+    <% categories.forEach(category => { %>
+      <a href="/?category=<%= category.id %>" class="<%= selectedCategory === category.id ? 'is-active' : '' %>">
+        <%= category.name %><span><%= category.productCount %></span>
+      </a>
+    <% }) %>
+  </nav>
+
+  <% if (products.length) { %>
+    <div class="catalog-grid" data-catalog-grid>
+      <% products.forEach((product, index) => { %>
+        <article
+          class="catalog-product"
+          data-product-id="<%= product.id %>"
+          data-product-order="<%= index %>"
+          data-product-name="<%= product.name %>"
+          data-product-price="<%= product.price %>"
+          data-product-price-label="<%= product.priceLabel %>"
+          data-product-sku="<%= product.sku %>"
+          data-product-search="<%= [product.name, product.sku, product.categoryName, product.description].join(' ').toLowerCase() %>"
+        >
+          <% if (product.imagePath) { %>
+            <div class="catalog-product__visual catalog-product__visual--photo">
+              <img class="catalog-product__image" src="/assets<%= product.imagePath %>" alt="<%= product.name %>" loading="lazy">
+            </div>
+          <% } else { %>
+            <div class="catalog-product__visual" aria-hidden="true">
+              <span class="catalog-product__visual-letter"><%= product.name.charAt(0).toUpperCase() %></span>
+              <span class="catalog-product__visual-code"><%= product.categoryName %></span>
+            </div>
+          <% } %>
+          <div class="catalog-product__body">
+            <span class="catalog-product__category"><%= product.categoryName %></span>
+            <h3><%= product.name %></h3>
+            <p class="catalog-product__description"><%= product.description || 'Consultanos para conocer más detalles de este producto.' %></p>
+            <div class="catalog-product__meta"><span>Código</span><span><%= product.sku %></span></div>
+            <div class="catalog-product__bottom">
+              <div><span class="catalog-product__price-label">Precio</span><strong><%= product.priceLabel %></strong></div>
+              <button type="button" class="catalog-add-button" data-add-product aria-pressed="false">
+                <span class="catalog-add-button__plus" aria-hidden="true">+</span>
+                <span data-add-label>Agregar</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+    <div class="catalog-empty catalog-empty--filtered" data-catalog-empty hidden>
+      <span class="catalog-empty__icon" aria-hidden="true">⌕</span>
+      <h3>No encontramos resultados</h3>
+      <p>Probá con otro nombre o cambiá el término de búsqueda.</p>
+      <button type="button" data-clear-search>Limpiar búsqueda</button>
+    </div>
+  <% } else { %>
+    <div class="catalog-empty">
+      <span class="catalog-empty__icon" aria-hidden="true">◇</span>
+      <h3>No hay productos para mostrar</h3>
+      <p><%= selectedCategory ? 'Esta categoría todavía no tiene productos publicados.' : 'El catálogo se está preparando. Volvé a visitarnos pronto.' %></p>
+      <% if (selectedCategory) { %><a href="/">Ver todos los productos</a><% } %>
+    </div>
+  <% } %>
+</section>

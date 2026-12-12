@@ -1,0 +1,6 @@
+<% if (typeof flashMessage !== 'undefined' && flashMessage) { %>
+  <% const alertType = typeof flashType !== 'undefined' && flashType ? flashType : 'info' %>
+  <div class="admin-alert admin-alert--<%= alertType %>" role="status">
+    <%= flashMessage %>
+  </div>
+<% } %>

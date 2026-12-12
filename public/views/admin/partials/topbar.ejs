@@ -1,0 +1,32 @@
+<%
+  const crumbs = typeof breadcrumb !== 'undefined' && Array.isArray(breadcrumb) ? breadcrumb : []
+  const topbarTitle = typeof pageTitle !== 'undefined' && pageTitle ? pageTitle : 'Panel Administrador'
+  const topbarInitial = (typeof adminUser !== 'undefined' && adminUser ? adminUser : 'A').charAt(0).toUpperCase()
+  const contactSettings = typeof storeSettings !== 'undefined' && storeSettings ? storeSettings : {}
+  const whatsappNumber = contactSettings.whatsapp ? String(contactSettings.whatsapp).replace(/\D/g, '') : ''
+%>
+<header class="admin-topbar">
+  <div class="admin-topbar__left">
+    <button type="button" class="admin-sidebar__toggle" id="openSidebarBtn" aria-label="Abrir menú" aria-expanded="true">☰</button>
+
+    <% if (crumbs.length) { %>
+      <nav aria-label="Ruta de navegación">
+        <ol class="admin-breadcrumb">
+          <% crumbs.forEach((crumb, index) => { %>
+            <li class="<%= index === crumbs.length - 1 ? 'admin-breadcrumb__current' : '' %>"><%= crumb %></li>
+          <% }) %>
+        </ol>
+      </nav>
+    <% } else { %>
+      <h1 class="admin-topbar__title"><%= topbarTitle %></h1>
+    <% } %>
+  </div>
+
+  <div class="admin-topbar__right">
+    <% if (whatsappNumber) { %>
+      <a class="admin-topbar__whatsapp" href="https://wa.me/<%= whatsappNumber %>" target="_blank" rel="noopener noreferrer">WhatsApp comercial</a>
+    <% } %>
+
+    <span class="admin-avatar"><%= topbarInitial %></span>
+  </div>
+</header>

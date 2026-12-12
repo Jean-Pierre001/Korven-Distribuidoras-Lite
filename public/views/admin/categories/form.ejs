@@ -1,0 +1,95 @@
+
+<%- include('../partials/head', {
+  pageTitle: pageTitle,
+  pageCss: 'categories'
+}) %>
+
+<div class="admin-shell">
+  <%- include('../partials/sidebar') %>
+
+  <div class="admin-main">
+    <%- include('../partials/topbar') %>
+
+    <main class="admin-content">
+      <%- include('../partials/flash') %>
+
+      <section class="categories-page">
+        <div class="page-header">
+          <div>
+            <h1><%= pageTitle %></h1>
+            <p>
+              Definí el nombre y una descripción opcional.
+            </p>
+          </div>
+
+          <div class="page-header__actions">
+            <a href="/admin/categories" class="admin-btn admin-btn--outline">
+              Volver
+            </a>
+          </div>
+        </div>
+
+        <% if (error) { %>
+          <div class="form-error" role="alert">
+            <%= error %>
+          </div>
+        <% } %>
+
+        <section class="form-card">
+          <form action="<%= formAction %>" method="POST" class="category-form">
+            <input
+              type="hidden"
+              name="_csrf"
+              value="<%= csrfToken %>"
+            >
+
+            <div class="form-group">
+              <label for="name">Nombre de la categoría</label>
+
+              <input
+                type="text"
+                id="name"
+                name="name"
+                value="<%= category.name || '' %>"
+                placeholder="Ej. Bebidas"
+                maxlength="100"
+                required
+                autofocus
+              >
+
+              <small>El nombre debe ser único.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Descripción</label>
+
+              <textarea
+                id="description"
+                name="description"
+                rows="4"
+                placeholder="Descripción opcional de la categoría..."
+              ><%= category.description || '' %></textarea>
+
+              <small>Podés dejar este campo vacío.</small>
+            </div>
+
+            <div class="form-actions">
+              <a href="/admin/categories" class="admin-btn admin-btn--outline">
+                Cancelar
+              </a>
+
+              <button type="submit" class="admin-btn">
+                <%= formMethod === 'POST' && category.id
+                  ? 'Guardar cambios'
+                  : 'Crear categoría'
+                %>
+              </button>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+</div>
+
+<%- include('../partials/scripts', { pageJs: 'categories' }) %>

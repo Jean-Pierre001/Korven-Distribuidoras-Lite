@@ -1,0 +1,96 @@
+<%- include('../partials/head', {
+  pageTitle: 'Categorías',
+  pageCss: 'categories'
+}) %>
+
+<div class="admin-shell">
+  <%- include('../partials/sidebar') %>
+  <div class="admin-main">
+    <%- include('../partials/topbar') %>
+    <main class="admin-content">
+      <%- include('../partials/flash') %>
+
+      <section class="categories-page">
+        <div class="page-header">
+          <div class="page-header__title">
+            <div>
+              <h1>Categorías</h1>
+              <p>Organizá los productos de tu catálogo.</p>
+            </div>
+            <span class="count-pill"><%= total %> categorías</span>
+          </div>
+          <div class="page-header__actions">
+            <a href="/admin/categories/new" class="admin-btn">Nueva categoría</a>
+          </div>
+        </div>
+
+        <form action="/admin/categories" method="GET" class="categories-toolbar">
+          <label class="categories-search">
+            <span>Buscar categoría</span>
+            <input type="search" name="q" value="<%= searchValue %>" placeholder="Nombre de categoría...">
+          </label>
+          <button type="submit" class="admin-btn admin-btn--outline">Buscar</button>
+        </form>
+
+        <section class="table-card">
+          <% if (categories.length) { %>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Categoría</th>
+                    <th>Estado</th>
+                    <th class="col-actions">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% categories.forEach(category => { %>
+                    <tr>
+                      <td>
+                        <div class="category-name">
+                          <strong><%= category.name %></strong>
+                          <% if (category.description) { %>
+                            <span><%= category.description %></span>
+                          <% } %>
+                        </div>
+                      </td>
+                      <td>
+                        <% if (category.isActive) { %>
+                          <span class="badge badge--ok">Activa</span>
+                        <% } else { %>
+                          <span class="badge badge--off">Inactiva</span>
+                        <% } %>
+                      </td>
+                      <td class="col-actions">
+                        <div class="category-actions">
+                          <a href="/admin/categories/<%= category.id %>/edit" class="admin-btn admin-btn--outline">Editar</a>
+                          <form action="/admin/categories/<%= category.id %>/active" method="POST">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <input type="hidden" name="active" value="<%= category.isActive ? '0' : '1' %>">
+                            <button type="submit" class="admin-btn admin-btn--outline"><%= category.isActive ? 'Desactivar' : 'Activar' %></button>
+                          </form>
+                        </div>
+                      </td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          <% } else { %>
+            <div class="categories-empty">
+              <h2>No hay categorías para mostrar</h2>
+              <p><%= searchValue ? 'No encontramos coincidencias con esa búsqueda.' : 'Creá tu primera categoría para organizar el catálogo.' %></p>
+              <% if (searchValue) { %>
+                <a href="/admin/categories" class="admin-btn admin-btn--outline">Limpiar búsqueda</a>
+              <% } else { %>
+                <a href="/admin/categories/new" class="admin-btn">Crear categoría</a>
+              <% } %>
+            </div>
+          <% } %>
+        </section>
+      </section>
+    </main>
+  </div>
+</div>
+
+<%- include('../partials/scripts', { pageJs: 'categories' }) %>
