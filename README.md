@@ -1,10 +1,10 @@
-# Korven Catálogo
+# Korven Distribuidoras Lite
 
-Versión reducida de Korven Distribuidoras para comercios que necesitan administrar un catálogo digital y recibir consultas por WhatsApp. Cada instalación funciona con su propia base SQLite.
+Aplicación independiente para comercios que necesitan administrar un catálogo digital y recibir consultas por WhatsApp. Cada instalación funciona con su propia base SQLite.
 
-## Alcance de esta rama
+## Alcance del proyecto
 
-Esta rama contiene únicamente los flujos necesarios para un catálogo comercial:
+El proyecto contiene los flujos necesarios para administrar y publicar un catálogo comercial:
 
 - Panel privado para administrar productos.
 - Categorías simples para organizar el catálogo.
@@ -123,6 +123,6 @@ Los clientes pueden seleccionar productos sin indicar cantidades. El mensaje pre
 
 Ejecutar \`npm test\` antes de cerrar cambios. Para cambios visuales, revisar desktop y móvil. Informar siempre las pruebas que realmente se ejecutaron.
 
-## Git
+## Repositorio
 
-Esta rama es independiente de \`main\`. No hacer merges, pull requests, despliegues ni cambios en \`main\` sin autorización explícita.
+Korven Distribuidoras Lite se mantiene como un repositorio independiente. Este README describe la aplicación de este repositorio y no una variante de una rama de otro proyecto.

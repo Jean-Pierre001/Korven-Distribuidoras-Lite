@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const sidebar = document.getElementById("adminSidebar")
   const openBtn = document.getElementById("openSidebarBtn")
   const closeBtn = document.getElementById("closeSidebarBtn")
+  const scrim = document.getElementById("sidebarScrim")
   const mobileQuery = window.matchMedia("(max-width: 820px)")
   const storageKey = "korven.admin.sidebarCollapsed"
 
@@ -41,11 +42,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const closeMobileSidebar = () => {
     sidebar.classList.remove("is-open")
+    sidebar.setAttribute("aria-hidden", "true")
+    sidebar.inert = true
+    scrim?.classList.remove("is-visible")
     updateToggle(false, "Abrir menú")
   }
 
   const openMobileSidebar = () => {
     sidebar.classList.add("is-open")
+    sidebar.setAttribute("aria-hidden", "false")
+    sidebar.inert = false
+    scrim?.classList.add("is-visible")
     updateToggle(true, "Cerrar menú")
   }
 
@@ -53,6 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
     shell.classList.remove("is-sidebar-collapsed")
     closeMobileSidebar()
   } else {
+    sidebar.setAttribute("aria-hidden", "false")
+    sidebar.inert = false
     setDesktopCollapsed(readCollapsedPreference(), false)
   }
 
@@ -73,6 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
   })
 
   closeBtn?.addEventListener("click", closeMobileSidebar)
+  scrim?.addEventListener("click", closeMobileSidebar)
 
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && mobileQuery.matches) {
@@ -88,6 +98,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     sidebar.classList.remove("is-open")
+    sidebar.setAttribute("aria-hidden", "false")
+    sidebar.inert = false
+    scrim?.classList.remove("is-visible")
     setDesktopCollapsed(readCollapsedPreference(), false)
   })
 })

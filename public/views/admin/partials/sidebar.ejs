@@ -12,7 +12,7 @@
     { key: 'settings', href: '/admin/settings', label: 'Configuración', icon: '<path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>' }
   ]
 %>
-<aside class="admin-sidebar" id="adminSidebar" aria-label="Navegación principal">
+<aside class="admin-sidebar" id="adminSidebar" aria-label="Navegación principal" aria-hidden="true">
   <div class="admin-brand">
     <% if (brandLogo) { %>
       <img class="admin-brand__image" src="/assets<%= brandLogo %>" alt="Logo de <%= brandName %>">
@@ -23,12 +23,14 @@
       <span class="admin-brand__title"><%= brandName %></span>
       <span class="admin-brand__subtitle"><%= brandSubtitle %></span>
     </div>
-    <button type="button" class="admin-sidebar__close" id="closeSidebarBtn" aria-label="Cerrar menú">×</button>
+    <button type="button" class="admin-sidebar__close" id="closeSidebarBtn" aria-label="Cerrar menú" title="Cerrar menú">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg>
+    </button>
   </div>
 
   <nav class="admin-nav" aria-label="Administración">
     <% links.forEach(link => { %>
-      <a href="<%= link.href %>" class="admin-nav__link <%= currentSection === link.key ? 'is-active' : '' %>">
+      <a href="<%= link.href %>" class="admin-nav__link <%= currentSection === link.key ? 'is-active' : '' %>" <%= currentSection === link.key ? 'aria-current="page"' : '' %>>
         <svg class="admin-nav__icon" viewBox="0 0 24 24" aria-hidden="true"><%- link.icon %></svg>
         <%= link.label %>
       </a>
@@ -42,8 +44,10 @@
       <% } %>
       <button type="submit" class="admin-sidebar__user">
         <span class="admin-avatar"><%= userInitial %></span>
-        <span class="admin-sidebar__user-text"><strong>Administrador</strong><small>Cerrar sesión</small></span>
+        <span class="admin-sidebar__user-text"><strong><%= adminUser || 'Administrador' %></strong><small>Cerrar sesión</small></span>
+        <svg class="admin-sidebar__logout-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
       </button>
     </form>
   </div>
 </aside>
+<button type="button" class="admin-sidebar__scrim" id="sidebarScrim" aria-label="Cerrar menú" tabindex="-1"></button>

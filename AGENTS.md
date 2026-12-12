@@ -1,12 +1,12 @@
-# AGENTS.md — Korven Catálogo
+# AGENTS.md — Korven Distribuidoras Lite
 
 Instrucciones obligatorias para agentes de IA. Leer antes de modificar código.
 
 ## 1. Proyecto y stack
 
-Aplicación web modular para catálogos comerciales. En la rama \`version-reducida-catalogo\` se mantiene una variante reducida con administración de productos, categorías, importación Excel, configuración comercial y consultas por WhatsApp. Cada instalación tiene su propia base SQLite; no es multi-tenant.
+Aplicación web modular e independiente para catálogos comerciales, con administración de productos, categorías, importación Excel, configuración comercial y consultas por WhatsApp. Cada instalación tiene su propia base SQLite; no es multi-tenant.
 
-## Alcance obligatorio de esta rama
+## Alcance obligatorio del proyecto
 
 - No implementar Dashboard, pedidos persistidos, clientes, pagos, stock visible, cantidades ni gestión de inventario.
 - Al entrar a \`/admin\`, redirigir directamente a \`/admin/products\`.
@@ -14,10 +14,10 @@ Aplicación web modular para catálogos comerciales. En la rama \`version-reduci
 - El catálogo público presenta el comercio y los productos activos con categoría, SKU, descripción, precio obligatorio e imagen opcional.
 - El catálogo público incluye búsqueda de productos, filtros por categoría y ordenamiento en cliente.
 - La selección de productos no maneja cantidades ni persiste pedidos. Prepara un mensaje con productos, precios y total orientativo para WhatsApp.
-- La configuración de esta variante se limita a nombre comercial, WhatsApp, presentación, logo, banner y colores.
+- La configuración de la aplicación se limita a nombre comercial, WhatsApp, presentación, logo, banner y colores.
 - Los productos admiten una imagen opcional JPG/PNG/WebP de hasta 5 MB, almacenada en `public/images/products`. Se muestra en el panel y catálogo público; al reemplazarla o quitarla, eliminar el archivo anterior de forma segura.
 - La columna `image_path` debe agregarse mediante migración compatible al inicializar PRODUCTS. Las actualizaciones parciales e importaciones Excel deben conservar imágenes existentes si no reciben un nuevo valor.
-- Esta versión no administra stock ni inventario. Las bases SQLite antiguas pueden conservar físicamente la columna heredada, pero la aplicación reducida no debe leerla ni escribirla.
+- El proyecto no administra stock ni inventario. Las bases SQLite antiguas pueden conservar físicamente la columna heredada, pero la aplicación no debe leerla ni escribirla.
 - El seeder \`npm run seed:demo\` prepara categorías, productos y configuración de ejemplo. Debe ser idempotente, no crear pedidos y estar bloqueado en producción.
 - No agregar campos, opciones ni pantallas fuera de este alcance sin autorización.
 
@@ -28,7 +28,7 @@ Aplicación web modular para catálogos comerciales. En la rama \`version-reduci
 - Sin TypeScript, ORM ni framework frontend.
 - JavaScript sin punto y coma.
 
-En esta rama se registran únicamente AUTH, CATEGORIES, PRODUCTS, SETTINGS y EXCEL-IMPORT. No debe existir código de ORDERS ni de Dashboard en esta variante.
+En este proyecto se registran únicamente AUTH, CATEGORIES, PRODUCTS, SETTINGS y EXCEL-IMPORT. No debe existir código de ORDERS ni de Dashboard.
 
 ## 2. Arquitectura y límites
 
@@ -72,7 +72,7 @@ Reglas:
 
 ### SETTINGS
 - Un único registro por instalación.
-- En esta rama solo se exponen nombre comercial, WhatsApp, presentación, logo, banner y colores principales.
+- En este proyecto solo se exponen nombre comercial, WhatsApp, presentación, logo, banner y colores principales.
 - Imágenes JPG/PNG/WebP hasta 5 MB; al reemplazar logo/banner eliminar el anterior.
 
 ### EXCEL-IMPORT

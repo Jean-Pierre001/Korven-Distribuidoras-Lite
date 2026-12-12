@@ -79,6 +79,7 @@ body.admin-body {
   padding: 1.75rem 2rem;
   flex: 1;
   overflow-y: auto;
+  background: #f5f7fa;
 }
 
 .admin-card {
@@ -168,6 +169,17 @@ body.admin-body {
   font-size: 0.85rem;
   font-weight: 700;
   flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.admin-body *,
+  body.admin-body *::before,
+  body.admin-body *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* =========================================

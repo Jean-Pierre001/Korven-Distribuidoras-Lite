@@ -205,3 +205,287 @@
 
 .categories-page .table-scroll { width: 100%; overflow-x: auto; }
 .categories-page .categories-empty { border: 0; }
+
+/* Estilo compartido para listado y edición de categorías */
+body.admin-body .categories-page {
+  gap: 1.15rem;
+}
+
+body.admin-body .categories-page .page-header {
+  align-items: flex-end;
+  margin-bottom: 0.2rem;
+}
+
+body.admin-body .categories-page .page-header > div:first-child,
+body.admin-body .categories-page .page-header__title > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.admin-page-eyebrow {
+  color: #6680a4;
+  font-size: 0.67rem;
+  font-weight: 750;
+  letter-spacing: 0.11em;
+}
+
+body.admin-body .categories-page .page-header h1 {
+  margin: 0;
+  color: #172338;
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+body.admin-body .categories-page .page-header p {
+  margin: 0.15rem 0 0;
+  color: #78869a;
+  font-size: 0.84rem;
+}
+
+body.admin-body .categories-page .page-header__title {
+  align-items: center;
+  gap: 1rem;
+}
+
+body.admin-body .categories-page .count-pill {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.3rem 0.7rem;
+  border-color: #e1e7ef;
+  background: #fff;
+  color: #758299;
+  font-size: 0.74rem;
+}
+
+body.admin-body .categories-page .count-pill strong {
+  color: #32445f;
+  font-size: 0.8rem;
+}
+
+body.admin-body .categories-page .page-header__actions .admin-btn,
+body.admin-body .categories-page .category-actions .admin-btn,
+body.admin-body .categories-page .categories-toolbar > .admin-btn {
+  min-height: 40px;
+  border-radius: 9px;
+  font-size: 0.8rem;
+}
+
+.categories-page .page-header__actions .admin-btn,
+.categories-page .categories-toolbar > .admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.categories-page .page-header__actions svg,
+.categories-page .categories-toolbar svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+body.admin-body .categories-page .categories-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid #e5eaf1;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(24, 43, 70, 0.025);
+}
+
+body.admin-body .categories-page .categories-search {
+  gap: 0.42rem;
+  color: #64738a;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+body.admin-body .categories-page .categories-search input {
+  height: 42px;
+  border-color: #e0e6ee;
+  border-radius: 9px;
+  background: #fbfcfe;
+  color: #26364d;
+  font-size: 0.83rem;
+}
+
+body.admin-body .categories-page .categories-search input:focus {
+  border-color: #8eafe1;
+  background: #fff;
+  outline: 3px solid rgba(53, 111, 210, 0.11);
+}
+
+body.admin-body .categories-page .table-card,
+body.admin-body .categories-page .form-card {
+  overflow: hidden;
+  border-color: #e4e9f0;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(24, 43, 70, 0.035);
+}
+
+body.admin-body .categories-page .form-card {
+  max-width: 860px;
+  padding: clamp(1.1rem, 2.5vw, 1.8rem);
+}
+
+body.admin-body .categories-page .data-table {
+  min-width: 620px;
+}
+
+body.admin-body .categories-page .data-table th {
+  height: 48px;
+  padding: 0.75rem 1.1rem;
+  border-bottom-color: #e9edf3;
+  background: #f8fafd;
+  color: #77859a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+body.admin-body .categories-page .data-table td {
+  min-height: 64px;
+  padding: 0.75rem 1.1rem;
+  border-bottom-color: #edf0f4;
+  color: #506078;
+  font-size: 0.82rem;
+}
+
+body.admin-body .categories-page .data-table tbody tr:hover {
+  background: #f9fbfe;
+}
+
+body.admin-body .categories-page .category-name strong {
+  color: #26364d;
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+
+body.admin-body .categories-page .category-name span {
+  color: #8390a2;
+  font-size: 0.76rem;
+}
+
+body.admin-body .categories-page .badge {
+  padding: 0.3rem 0.62rem;
+  border: 1px solid transparent;
+  font-size: 0.7rem;
+}
+
+body.admin-body .categories-page .badge--ok {
+  border-color: #d8edde;
+  background: #f0f8f3;
+  color: #347b4d;
+}
+
+body.admin-body .categories-page .badge--off {
+  border-color: #e5e8ed;
+  background: #f5f6f8;
+  color: #737f90;
+}
+
+body.admin-body .categories-page .category-actions .admin-btn {
+  min-height: 34px;
+  padding: 0.42rem 0.65rem;
+  font-size: 0.74rem;
+}
+
+body.admin-body .categories-page .categories-empty {
+  min-height: 250px;
+  padding: 2rem;
+}
+
+body.admin-body .categories-page .categories-empty h2 {
+  color: #26364d;
+  font-size: 1rem;
+}
+
+body.admin-body .categories-page .categories-empty p {
+  color: #78869a;
+  font-size: 0.83rem;
+}
+
+body.admin-body .categories-page .form-error {
+  border-color: #f0d5d5;
+  border-radius: 10px;
+  background: #fff8f8;
+}
+
+body.admin-body .categories-page .category-form {
+  gap: 1.2rem;
+}
+
+body.admin-body .categories-page .category-form label {
+  color: #33445d;
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+body.admin-body .categories-page .category-form input,
+body.admin-body .categories-page .category-form textarea {
+  border-color: #e0e6ee;
+  border-radius: 9px;
+  color: #26364d;
+  font-size: 0.84rem;
+}
+
+body.admin-body .categories-page .category-form input:focus,
+body.admin-body .categories-page .category-form textarea:focus {
+  border-color: #8eafe1;
+  outline: 3px solid rgba(53, 111, 210, 0.11);
+}
+
+body.admin-body .categories-page .category-form small {
+  color: #8592a4;
+  font-size: 0.74rem;
+}
+
+body.admin-body .categories-page .category-form .form-actions {
+  border-top-color: #e9edf3;
+}
+
+@media (max-width: 700px) {
+  body.admin-body .categories-page .page-header__title {
+    align-items: flex-start;
+  }
+
+  body.admin-body .categories-page .categories-toolbar {
+    grid-template-columns: 1fr;
+    padding: 0.85rem;
+  }
+
+  body.admin-body .categories-page .categories-toolbar > .admin-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  body.admin-body .categories-page .page-header__actions > .admin-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  body.admin-body .categories-page .form-card {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.admin-body .categories-page * {
+    scroll-behavior: auto;
+  }
+}

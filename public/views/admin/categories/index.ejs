@@ -7,29 +7,30 @@
   <%- include('../partials/sidebar') %>
   <div class="admin-main">
     <%- include('../partials/topbar') %>
-    <main class="admin-content">
+    <main class="admin-content categories-admin">
       <%- include('../partials/flash') %>
 
       <section class="categories-page">
         <div class="page-header">
           <div class="page-header__title">
             <div>
+              <span class="admin-page-eyebrow">ORGANIZACIÓN DEL CATÁLOGO</span>
               <h1>Categorías</h1>
               <p>Organizá los productos de tu catálogo.</p>
             </div>
-            <span class="count-pill"><%= total %> categorías</span>
+            <span class="count-pill"><strong><%= total %></strong><span><%= total === 1 ? 'categoría' : 'categorías' %></span></span>
           </div>
           <div class="page-header__actions">
-            <a href="/admin/categories/new" class="admin-btn">Nueva categoría</a>
+            <a href="/admin/categories/new" class="admin-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva categoría</a>
           </div>
         </div>
 
-        <form action="/admin/categories" method="GET" class="categories-toolbar">
+        <form action="/admin/categories" method="GET" class="categories-toolbar" aria-label="Filtrar categorías">
           <label class="categories-search">
             <span>Buscar categoría</span>
-            <input type="search" name="q" value="<%= searchValue %>" placeholder="Nombre de categoría...">
+            <input type="search" name="q" value="<%= searchValue %>" placeholder="Nombre de categoría" aria-label="Buscar categoría por nombre">
           </label>
-          <button type="submit" class="admin-btn admin-btn--outline">Buscar</button>
+          <button type="submit" class="admin-btn admin-btn--outline"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>Buscar</button>
         </form>
 
         <section class="table-card">

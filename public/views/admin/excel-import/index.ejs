@@ -11,12 +11,16 @@
   <div class="admin-main">
     <%- include('../partials/topbar') %>
 
-    <main class="admin-content">
+    <main class="admin-content excel-import-page">
       <%- include('../partials/flash') %>
 
       <div class="page-header">
         <div class="page-header__title">
-          <h1>Importar productos</h1>
+          <div class="excel-import-page__heading-copy">
+            <span class="admin-page-eyebrow">CARGA MASIVA</span>
+            <h1>Importar productos</h1>
+            <p>Actualiza tu catálogo desde una planilla Excel.</p>
+          </div>
         </div>
       </div>
 
@@ -74,6 +78,7 @@
 
           <div class="import-actions">
             <button type="submit" class="admin-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
               Analizar archivo
             </button>
           </div>

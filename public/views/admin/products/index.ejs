@@ -10,34 +10,41 @@
   <div class="admin-main">
     <%- include('../partials/topbar') %>
 
-    <main class="admin-content">
+    <main class="admin-content products-page">
       <%- include('../partials/flash') %>
 
       <div class="page-header">
         <div class="page-header__title">
-          <h1>Gestión de Productos</h1>
-          <span class="count-pill"><%= total %> productos</span>
+          <div class="products-page__heading-copy">
+            <span class="products-page__eyebrow">CATÁLOGO</span>
+            <h1>Productos</h1>
+            <p>Administra los artículos que aparecen en tu catálogo comercial.</p>
+          </div>
+          <span class="count-pill"><strong><%= total %></strong><span><%= total === 1 ? 'producto' : 'productos' %></span></span>
         </div>
 
         <div class="page-header__actions">
-          <a href="/admin/products/new" class="admin-btn">
+          <a href="/admin/products/new" class="admin-btn products-page__primary-action">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             Nuevo producto
           </a>
 
           <a href="/admin/excel-import" class="admin-btn admin-btn--outline">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
             Importar Excel
           </a>
         </div>
       </div>
 
-      <form class="filters" action="/admin/products" method="GET">
+      <form class="filters products-page__filters" action="/admin/products" method="GET" aria-label="Filtrar productos">
         <label class="search-field">
           <span>Buscar</span>
           <input
             type="search"
             name="q"
             value="<%= filters.q %>"
-            placeholder="Nombre o código SKU..."
+            placeholder="Nombre o código SKU"
+            aria-label="Buscar por nombre o SKU"
           >
         </label>
 
@@ -56,7 +63,8 @@
           </select>
         </label>
 
-        <button type="submit" class="admin-btn admin-btn--outline">
+        <button type="submit" class="admin-btn admin-btn--outline products-page__search-action">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
           Buscar
         </button>
       </form>
@@ -86,7 +94,7 @@
 
               <% rows.forEach(product => { %>
                 <tr class="<%= product.isActive ? '' : 'is-inactive' %>">
-                  <td class="col-code"><%= product.sku %></td>
+                  <td class="col-code"><span class="product-sku"><%= product.sku %></span></td>
 
                   <td>
                     <div class="product-cell">
@@ -101,7 +109,7 @@
 
                   <td><%= product.categoryName %></td>
 
-                  <td class="col-price"><%= product.priceLabel %></td>
+                  <td class="col-price"><span class="product-price"><%= product.priceLabel %></span></td>
 
                   <td>
                     <form
